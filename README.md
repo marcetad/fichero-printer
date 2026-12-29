@@ -57,7 +57,7 @@ Requires Web Bluetooth, so Chrome/Edge/Opera only. Firefox and Safari don't supp
 
 ## CLI Setup
 
-Requires Python 3.10+ and uv. Turn on the printer and run:
+Requires Python 3.11+ and uv. Turn on the printer and run:
 
 ```
 uv run fichero info

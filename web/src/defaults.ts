@@ -16,6 +16,15 @@ export const configureFabric = () => {
     mb: false,
   });
 
+  // Fabric 7 positions objects by their center and handles every mouse button. Keep the Fabric 6 behavior,
+  // which the default positions and grid snapping rely on.
+  fabric.FabricObject.ownDefaults.originX = "left";
+  fabric.FabricObject.ownDefaults.originY = "top";
+  Object.assign(fabric.Canvas.ownDefaults, {
+    fireRightClick: false,
+    fireMiddleClick: false,
+    stopContextMenu: false,
+  });
 };
 
 /** Default presets for LabelPropsEditor */
@@ -68,7 +77,7 @@ export const OBJECT_DEFAULTS_TEXT = {
   ...OBJECT_DEFAULTS,
   fill: "black",
   fontFamily: "Noto Sans Variable",
-  textAlign: "center" as CanvasTextAlign,
+  textAlign: "center" as fabric.TextProps["textAlign"],
   originX: "center" as fabric.TOriginX,
   originY: "center" as fabric.TOriginY,
   lineHeight: 1,
